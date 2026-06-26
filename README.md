@@ -4,7 +4,7 @@
 
 ## MySQL Dump Files
 
-[MySQL dump files.zip](https://github.com/theqgroup/ROK_legal_dataset/blob/main/MySQL%20dump%20files.zip) 파일에는 대한민국 법령 정보를 관계형 데이터베이스(RDB) 구조로 마이그레이션할 수 있는 MySQL 덤프 파일들이 포함되어 있습니다. 각 테이블의 설명은 다음과 같습니다.
+[MySQL dump files](https://github.com/theqgroup/ROK_legal_dataset/tree/main/MySQL%20dump%20files) 디렉토리에는 대한민국 법령 정보를 관계형 데이터베이스(RDB) 구조로 마이그레이션할 수 있는 MySQL 덤프 파일들이 포함되어 있습니다. 각 테이블의 설명은 다음과 같습니다.
 
 ### 테이블 정의 및 설명
 
@@ -27,22 +27,17 @@
 
 MySQL CLI(터미널) 환경에서 `.sql` 파일을 데이터베이스에 넣는 방법입니다. (MySQL Workbench, DBeaver 등 GUI 툴의 SQL 편집기를 이용하셔도 무방합니다.)
 
-1. **압축 해제:**
-   먼저 `MySQL dump files.zip` 파일의 압축을 해제합니다.
-   ```bash
-   unzip "MySQL dump files.zip"
-   ```
-
-2. **데이터베이스 생성:**
+1. **데이터베이스 생성:**
    덤프 데이터를 가져올 데이터베이스(예: `lawtemporaldb`)를 생성합니다. 한글이 깨지지 않도록 `utf8mb4` 인코딩을 설정합니다.
    ```sql
    CREATE DATABASE lawtemporaldb CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
    ```
 
-3. **덤프 파일 임포트:**
-   터미널에서 각 테이블의 `.sql` 파일을 아래 명령어로 실행하여 데이터를 임포트합니다.
+2. **덤프 파일 임포트:**
+   터미널에서 `MySQL dump files` 디렉토리로 이동한 뒤 각 테이블의 `.sql` 파일을 아래 명령어로 실행하여 데이터를 임포트합니다.
    *(데이터 용량이 큰 일부 파일은 수 초에서 수 분 정도 소요될 수 있습니다.)*
    ```bash
+   cd "MySQL dump files"
    mysql -u [사용자명] -p lawtemporaldb < [파일명].sql
    ```
    *(예시: `mysql -u root -p lawtemporaldb < lawtemporaldb_law.sql`)*

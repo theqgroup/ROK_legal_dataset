@@ -56,6 +56,12 @@ MySQL CLI(터미널) 환경에서 `.sql` 파일을 데이터베이스에 넣는 
 
 [Neo4j dump files](https://github.com/theqgroup/ROK_legal_dataset/tree/main/Neo4j%20dump%20files) 디렉토리에는 그래프 데이터베이스 형식의 법령 데이터 덤프 파일이 포함되어 있습니다.
 
+* **연도별 스냅샷 파일 (`snapshot{N}.dump`):**
+  확장자가 `.dump`로 끝나는 파일들로, 파일명 뒤에 붙은 숫자 인덱스 `N`은 연도를 나타냅니다.
+  * 인덱스 `0`은 **1948년**에 해당합니다.
+  * 인덱스 `75`는 **2023년**에 해당합니다.
+  * 임의의 인덱스 `N`에 대응하는 연도는 **`1948 + N`년**입니다 (예: `snapshot0.dump` = 1948년, `snapshot75.dump` = 2023년).
+
 ### Neo4j 덤프 파일 임포트 가이드
 
 Neo4j Graph Database에 덤프 파일(`neo4j` 포맷)을 로드하는 방법입니다.
